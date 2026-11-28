@@ -17,7 +17,7 @@ Collect -> Understand -> Write
 The Collect phase will need to collect or track: 
 * commands, keystrokes entered in the terminal,
 * the technical documents I access in the browser,
-* or the tools I use in VS code and the like.
+* or the tools I use in IDEs like VS code.
 
 The objective in the Understand phase is to ensure the following:
 * The AI tool converts the raw log entries to potential entries
