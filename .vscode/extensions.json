@@ -5,6 +5,7 @@
     "charliermarsh.ruff",
     "ms-python.mypy-type-checker",
     "rust-lang.rust-analyzer",
-    "vadimcn.vscode-lldb"
+    "vadimcn.vscode-lldb",
+    "rogalmic.bash-debug"
   ]
 }
