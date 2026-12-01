@@ -1,6 +1,6 @@
-# Reading data from `.atuin-output`
+# Reading Atuin's data
 
-Commands for getting history, captured output and logs out of the capture shell's store (`make atuin-output`). Run them from the repo root. See [Atuin.md](Atuin.md) for what each store is.
+Ready-to-run commands for `.atuin-output`, the capture shell's store (`make atuin-output`). Run them from the repo root. For `.atuin-trial`, change the folder name. See [storage.md](storage.md) for what each store is.
 
 ## Setup
 
@@ -32,10 +32,10 @@ sqlite3 -readonly -csv -header .atuin-output/data/history.db "select * from hist
 
 ## Captured output
 
-Only through Atuin; the files on disk are an internal binary format.
+Only through Atuin, with `atuin output search` ([reference](https://docs.atuin.sh/latest/reference/output/)):
 
 ```bash
-# Full output of matches, as JSON (id, command, cwd, exit, duration_ns, output)
+# Full output of matches, as JSON
 .venv/bin/atuin output search --style json --limit 50 capture
 
 # Only the matching lines, with 2 lines of context
@@ -45,8 +45,11 @@ Only through Atuin; the files on disk are an internal binary format.
 .venv/bin/atuin output search --style ndjson --limit 100 exit
 ```
 
+* JSON results have `id`, `timestamp_unix_ns`, `command`, `cwd`, `session`, `exit`, `duration_ns` and `output`. The `id` matches `history.id` in `history.db`.
 * Search always needs at least one word, so there is no "dump all". `--limit` defaults to 5.
-* Each result's `id` matches `history.id` in `history.db`.
+* Words match whole words, ignoring case. Hyphens split words, so `capture` matches `capture-test-123`.
+* Atuin's docs say searches are left out of the results, but `ATUIN_OUTPUT__ENABLED=true atuin output search …` was still returned, probably because of the variable in front.
+* Other ways in: Ctrl-O in Atuin's search, or the MCP server's `atuin_output` tool ([docs](https://docs.atuin.sh/latest/ai/mcp/)), which fetches one command's output by history ID.
 
 ## Search index and logs
 

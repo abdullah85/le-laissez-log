@@ -1,10 +1,10 @@
 # Debugging Atuin's bash hooks
 
-How to step through the bash side of Atuin, one command at a time, in VS Code. See [Atuin.md](Atuin.md) for the rest of the flow (pty-proxy and the daemon).
+How to step through the bash side of Atuin, one command at a time, in VS Code. See [how-it-works.md](how-it-works.md) for the rest of the flow (pty-proxy and the daemon).
 
 ## What runs
 
-`eval "$(atuin init bash)"` loads `atuin.bash` ([upstream](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash) · [local](../vendor/atuin/crates/atuin/src/shell/atuin.bash)). Around every command, bash calls two of its functions:
+`eval "$(atuin init bash)"` loads `atuin.bash` ([upstream](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash) · [local](../../vendor/atuin/crates/atuin/src/shell/atuin.bash)). Around every command, bash calls two of its functions:
 
 ```text
 __atuin_preexec "echo …"            before the command
@@ -21,13 +21,13 @@ __atuin_precmd                       after the command
   148  ATUIN_HISTORY_ID=""
 ```
 
-Line links: [94](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L94) · [local](../vendor/atuin/crates/atuin/src/shell/atuin.bash#L94), [42](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L42) · [local](../vendor/atuin/crates/atuin/src/shell/atuin.bash#L42), [101](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L101) · [local](../vendor/atuin/crates/atuin/src/shell/atuin.bash#L101), [53](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L53) · [local](../vendor/atuin/crates/atuin/src/shell/atuin.bash#L53), [147](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L147) · [local](../vendor/atuin/crates/atuin/src/shell/atuin.bash#L147).
+Line links: [94](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L94) · [local](../../vendor/atuin/crates/atuin/src/shell/atuin.bash#L94), [42](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L42) · [local](../../vendor/atuin/crates/atuin/src/shell/atuin.bash#L42), [101](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L101) · [local](../../vendor/atuin/crates/atuin/src/shell/atuin.bash#L101), [53](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L53) · [local](../../vendor/atuin/crates/atuin/src/shell/atuin.bash#L53), [147](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/shell/atuin.bash#L147) · [local](../../vendor/atuin/crates/atuin/src/shell/atuin.bash#L147).
 
 The markers are printed only when pty-proxy owns the terminal (`__atuin_pty_proxy_owns_tty=1`, `ATUIN_PTY_PROXY_ACTIVE=2`). pty-proxy uses them to cut out the command's output.
 
 ## Stepping through it
 
-[scripts/debug-atuin-hooks.sh](../scripts/debug-atuin-hooks.sh) loads `atuin.bash`, pretends pty-proxy owns the terminal, and calls the two hooks by hand around one command (default `echo debug-hooks-test`, or the first argument).
+[scripts/debug-atuin-hooks.sh](../../scripts/debug-atuin-hooks.sh) loads `atuin.bash`, pretends pty-proxy owns the terminal, and calls the two hooks by hand around one command (default `echo debug-hooks-test`, or the first argument).
 
 Needs the Bash Debug extension (`rogalmic.bash-debug`).
 
@@ -50,7 +50,7 @@ Two lldb launch configs run what lines 94 and 147 run, using the debug build (`c
 * **"atuin history start (debug build, .atuin-output)"** asks for the command line and prints the new history ID.
 * **"atuin history end (debug build, .atuin-output)"** asks for that ID and finishes the row with exit 0.
 
-The questions come from the `inputs` section at the bottom of [launch.json](../.vscode/launch.json). An argument such as `${input:atuinCommand}` names an input there; a `promptString` input opens a text box on F5, with its `description` as the prompt and its `default` filled in. The answer replaces the `${input:…}` argument.
+The questions come from the `inputs` section at the bottom of [launch.json](../../.vscode/launch.json). An argument such as `${input:atuinCommand}` names an input there; a `promptString` input opens a text box on F5, with its `description` as the prompt and its `default` filled in. The answer replaces the `${input:…}` argument.
 
 | Input | Used by | Default |
 | --- | --- | --- |
@@ -58,16 +58,16 @@ The questions come from the `inputs` section at the bottom of [launch.json](../.
 | `atuinHistoryId` | history end | none: paste the ID `history start` printed |
 | `atuinQuery` | output search | `capture` |
 
-Set breakpoints before launching, or the run finishes without stopping. In [history.rs](../vendor/atuin/crates/atuin/src/command/client/history.rs):
+Set breakpoints before launching, or the run finishes without stopping. In [history.rs](../../vendor/atuin/crates/atuin/src/command/client/history.rs):
 
-* `start_history_entry` ([535](../vendor/atuin/crates/atuin/src/command/client/history.rs#L535)): F11 into `make_starting_history`, which builds the `History` row.
-* `end_history_entry` ([568](../vendor/atuin/crates/atuin/src/command/client/history.rs#L568)).
-* `handle_start` ([426](../vendor/atuin/crates/atuin/src/command/client/history.rs#L426)) and `handle_end` ([442](../vendor/atuin/crates/atuin/src/command/client/history.rs#L442)): save to SQLite directly.
+* `start_history_entry` ([535](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L535)): F11 into `make_starting_history`, which builds the `History` row.
+* `end_history_entry` ([568](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L568)).
+* `handle_start` ([426](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L426)) and `handle_end` ([442](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L442)): save to SQLite directly.
 
 Both go to the daemon first and fall back to SQLite when it can't be reached. These configs don't autostart the daemon, so:
 
 1. **Without a daemon**: the daemon call fails, and `handle_start` / `handle_end` run in the same process.
-2. **With the daemon**: start "atuin daemon (debug build, .atuin-output)" first, and set breakpoints in its `start_history` and `end_history` ([grpc/history/mod.rs:58](../vendor/atuin/crates/atuin-daemon/src/grpc/history/mod.rs#L58), [72](../vendor/atuin/crates/atuin-daemon/src/grpc/history/mod.rs#L72)). The client now returns early, and the row is saved in the daemon process. Running "atuin bash hooks" also hits these, straight from the bash script.
+2. **With the daemon**: start "atuin daemon (debug build, .atuin-output)" first, and set breakpoints in its `start_history` and `end_history` ([grpc/history/mod.rs:58](../../vendor/atuin/crates/atuin-daemon/src/grpc/history/mod.rs#L58), [72](../../vendor/atuin/crates/atuin-daemon/src/grpc/history/mod.rs#L72)). The client now returns early, and the row is saved in the daemon process. Running "atuin bash hooks" also hits these, straight from the bash script.
 
 Until `history end` runs, the row has `duration` and `exit` set to -1.
 
@@ -89,7 +89,7 @@ ATUIN_HOME=$PWD/.atuin-output ATUIN_DAEMON__ENABLED=true ATUIN_DAEMON__AUTOSTART
 
 ## Notes
 
-* The bash tricks used in the hooks (`EPOCHREALTIME`, `${var-}`, `declare -p` and others) are explained in [Bash-learnings.md](Bash-learnings.md).
+* The bash tricks used in the hooks (`EPOCHREALTIME`, `${var-}`, `declare -p` and others) are explained in [Bash-learnings.md](../Bash-learnings.md).
 
 * Each run adds one row to `.atuin-output/data/history.db` (e.g. `echo debug-hooks-test`, exit 0), but no output: nothing reads the markers without pty-proxy.
 * The run autostarts a daemon on `.atuin-output`, which keeps running. To stop it: `ATUIN_HOME=$PWD/.atuin-output .venv/bin/atuin daemon stop`. Wait a second first, so the background `atuin history end` can finish.
