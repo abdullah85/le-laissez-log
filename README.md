@@ -37,7 +37,7 @@ For the collection phase, [ActivityWatch](https://activitywatch.net/) looks like
 
 ## Atuin
 
-The [atuinsh](https://github.com/atuinsh/atuin) is being evaluate currently with [Atuin.md](docs/Atuin.md) recording the findings thus far.
+[Atuin](https://github.com/atuinsh/atuin) is being evaluated as a source of terminal events. [docs/atuin](docs/atuin/README.md) has the findings so far, starting with a summary.
 
 To try it without changing your own shell setup:
 
@@ -48,11 +48,18 @@ make atuin-trial  # bash with Atuin hooked in (Ctrl-R / Up to search); history k
 
 ## Docs
 
-* [Atuin.md](docs/Atuin.md): findings from evaluating Atuin, including command output capture and how logging works.
-* [Atuin-reading-data.md](docs/Atuin-reading-data.md): commands to read history, captured output and logs from `.atuin-output`.
-* [Atuin-bash-hooks.md](docs/Atuin-bash-hooks.md): stepping through Atuin's bash hooks in VS Code.
-* [Bash-learnings.md](docs/Bash-learnings.md): bash idioms found in Atuin's hooks.
+Atuin evaluation ([overview](docs/atuin/README.md)):
+
+* [setup.md](docs/atuin/setup.md): building Atuin from source and the two trial shells.
+* [storage.md](docs/atuin/storage.md): what Atuin stores, where, and its limits.
+* [reading-data.md](docs/atuin/reading-data.md): commands to read history, captured output and logs.
+* [how-it-works.md](docs/atuin/how-it-works.md): how a command is logged and its output captured, with links into the source.
+* [debugging-bash-hooks.md](docs/atuin/debugging-bash-hooks.md): stepping through Atuin's bash hooks in VS Code.
+
+General:
+
 * [Launch-configs.md](docs/Launch-configs.md): the VS Code launch configurations for debugging ActivityWatch and Atuin.
+* [Bash-learnings.md](docs/Bash-learnings.md): bash idioms found in Atuin's hooks.
 
 ## Setup with Makefile
 

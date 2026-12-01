@@ -35,6 +35,6 @@ The "Asks for" prompts come from the `inputs` section at the bottom of `launch.j
 
 ## Typical sessions
 
-* **Command output capture:** start "atuin daemon", then "atuin pty-proxy", and run commands in its terminal. See [Atuin.md](Atuin.md) for what happens.
-* **One command, step by step:** "atuin bash hooks", then "atuin history start" and "atuin history end". See [Atuin-bash-hooks.md](Atuin-bash-hooks.md) for breakpoints and what to look for.
+* **Command output capture:** start "atuin daemon", then "atuin pty-proxy", and run commands in its terminal. See [atuin/how-it-works.md](atuin/how-it-works.md) for what happens.
+* **One command, step by step:** "atuin bash hooks", then "atuin history start" and "atuin history end". See [atuin/debugging-bash-hooks.md](atuin/debugging-bash-hooks.md) for breakpoints and what to look for.
 * **Watcher to server:** "aw-server (--testing)", then "aw-watcher-terminal (--testing)".

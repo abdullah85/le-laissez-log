@@ -1,6 +1,6 @@
 # Bash learnings
 
-Things learnt while stepping through Atuin's bash hooks ([Atuin-bash-hooks.md](Atuin-bash-hooks.md)). Line numbers refer to `vendor/atuin/crates/atuin/src/shell/atuin.bash`.
+Things learnt while stepping through Atuin's bash hooks ([debugging-bash-hooks.md](atuin/debugging-bash-hooks.md)). Line numbers refer to `vendor/atuin/crates/atuin/src/shell/atuin.bash`.
 
 ## `EPOCHREALTIME`: the current time, to the microsecond
 
