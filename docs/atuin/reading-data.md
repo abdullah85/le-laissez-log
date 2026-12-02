@@ -48,7 +48,7 @@ Only through Atuin, with `atuin output search` ([reference](https://docs.atuin.s
 * JSON results have `id`, `timestamp_unix_ns`, `command`, `cwd`, `session`, `exit`, `duration_ns` and `output`. The `id` matches `history.id` in `history.db`.
 * Search always needs at least one word, so there is no "dump all". `--limit` defaults to 5.
 * Words match whole words, ignoring case. Hyphens split words, so `capture` matches `capture-test-123`.
-* Quote anything with `*` or `?`. Unquoted, bash expands it to filenames first, so `a*` searches for `aw_watcher_terminal.py`.
+* There are no wildcards. Each word is quoted before it reaches SQLite's full-text search, so `'a*'` searches for the word `a`. Unquoted, bash expands `a*` to filenames first, so it searches for `aw_watcher_terminal.py`.
 * Atuin's docs say searches are left out of the results, but `ATUIN_OUTPUT__ENABLED=true atuin output search …` was still returned, probably because of the variable in front.
 * Other ways in: Ctrl-O in Atuin's search, or the MCP server's `atuin_output` tool ([docs](https://docs.atuin.sh/latest/ai/mcp/)), which fetches one command's output by history ID.
 
