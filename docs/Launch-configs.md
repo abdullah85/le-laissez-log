@@ -1,6 +1,6 @@
 # VS Code launch configurations
 
-[.vscode/launch.json](../.vscode/launch.json) has one config per process worth stepping through. Pick one in Run and Debug (Ctrl-Shift-D) and press F5.
+The [.vscode/launch.json](../.vscode/launch.json) file has one config per process worth stepping through. Pick one in Run and Debug (Ctrl-Shift-D) and press F5. Each config allows you to run a particular part of the capture process as it occurs in actual execution.
 
 ## Before you start
 
