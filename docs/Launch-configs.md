@@ -27,8 +27,8 @@ All Atuin configs use `ATUIN_HOME=.atuin-output` with the daemon and output capt
 | atuin daemon | `atuin daemon start --force --show-logs` | |
 | atuin pty-proxy | `atuin pty-proxy` around bash with `scripts/atuin-trial.bashrc`; start the daemon first | |
 | atuin output search | `atuin output search <query>` | query (default `capture`) |
-| atuin history start | `atuin history start --hook -- <command>`, as the preexec hook does | command (default `echo debug-hooks-test`) |
-| atuin history end | `atuin history end --hook --exit 0 -- <id>`, as the precmd hook does | the ID printed by history start |
+| atuin history start | `atuin history start --hook -- <command>`, as the preexec hook does ([walkthrough](atuin/debugging-bash-hooks.md#tracing-history-start)) | command (default `echo debug-hooks-test`) |
+| atuin history end | `atuin history end --hook --exit 0 -- <id>`, as the precmd hook does ([walkthrough](atuin/debugging-bash-hooks.md#tracing-history-end)) | the ID printed by history start |
 | atuin bash hooks | [scripts/debug-atuin-hooks.sh](../scripts/debug-atuin-hooks.sh), which calls the bash hooks around one command | |
 
 The "Asks for" prompts come from the `inputs` section at the bottom of `launch.json`.
