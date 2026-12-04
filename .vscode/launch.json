@@ -72,6 +72,7 @@
       "sourceLanguages": ["rust"],
       "terminal": "integrated"
     },
+    // Step-by-step walkthrough: docs/atuin/debugging-bash-hooks.md, "Tracing history start"
     {
       "name": "atuin history start (debug build, .atuin-output)",
       "type": "lldb",
@@ -89,6 +90,7 @@
       "sourceLanguages": ["rust"],
       "terminal": "integrated"
     },
+    // Step-by-step walkthrough: docs/atuin/debugging-bash-hooks.md, "Tracing history end"
     {
       "name": "atuin history end (debug build, .atuin-output)",
       "type": "lldb",
