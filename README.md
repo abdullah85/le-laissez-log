@@ -37,7 +37,7 @@ For the collection phase, [ActivityWatch](https://activitywatch.net/) looks like
 
 ## Atuin
 
-[Atuin](https://github.com/atuinsh/atuin) is being evaluated for the capture phase and [docs/atuin](docs/atuin/README.md) has the findings so far, starting with a summary.
+[Atuin](https://github.com/atuinsh/atuin) is being evaluated for the capture phase and [docs/atuin](docs/atuin/README.md) has the findings so far.
 
 To try it without changing your own shell setup:
 
