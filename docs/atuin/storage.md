@@ -7,7 +7,7 @@ Everything lives in `$ATUIN_HOME/data/` (`.atuin-trial/data/` or `.atuin-output/
 | `history.db` | one row per command | yes, plain SQLite |
 | `output-capture/` | each command's output | only through Atuin |
 | `output-capture-index-2.sqlite` | search index for the output | words only, not the text |
-| `records.db`, `meta.db`, `key`, `kv.db`, `scripts.db`, `threads.db` | sync, settings, AI and other features | not needed for Collect |
+| `records.db`, `meta.db`, `key`, `kv.db`, `scripts.db`, `threads.db` | the record store (an encrypted copy of each command, for sync), settings, AI and other features | not needed for Collect |
 
 ## Commands: `history.db`
 
@@ -24,14 +24,7 @@ The `history` table has one row per command:
 | `session` | the shell it ran in (`ATUIN_SESSION`) |
 | `hostname` | the machine |
 
-To inspect the schema: `sqlite3 -readonly .atuin-trial/data/history.db`, then `PRAGMA table_info(history);`.
-
-Atuin's own views are built from this table:
-
-* **Search** (Up / Ctrl-R) shows duration, time and command, filterable by directory, session and so on.
-* **`atuin stats`** shows the most-used commands and total/unique counts.
-
-Of the other databases, `records.db` holds an encrypted copy of each command for sync (`store`) and an old, unused table (`records`). `meta.db` holds settings such as `host_id`.
+To inspect the schema: `sqlite3 -readonly .atuin-trial/data/history.db`, then `PRAGMA table_info(history);`. Atuin's search (Up / Ctrl-R) and `atuin stats` both read this table.
 
 ## Output: `output-capture/`
 
@@ -42,7 +35,9 @@ Only written when output capture is on (`make atuin-output`). Atuin's docs ([out
 
 `output-capture-index-2.sqlite` is an FTS5 index. It is contentless: it holds the searchable words, not the text.
 
-### Limits
+## Limits
+
+Why output can be missing or differ from what the command printed:
 
 * What is stored is what the screen showed, not the raw bytes. A progress bar is saved as its last frame.
 * Full-screen programs such as `vim` and `less` are skipped. The output of `… | less` is not stored, and its `duration` includes the time `less` was open.

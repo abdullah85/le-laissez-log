@@ -25,16 +25,24 @@ All Atuin configs use `ATUIN_HOME=.atuin-output` with the daemon and output capt
 | Config | Runs | Asks for |
 | --- | --- | --- |
 | atuin daemon | `atuin daemon start --force --show-logs` | |
-| atuin pty-proxy | `atuin pty-proxy` around bash with `scripts/atuin-trial.bashrc`; start the daemon first | |
+| atuin pty-proxy | `atuin pty-proxy` around bash with `scripts/atuin-trial.bashrc`; start the daemon first ([walkthrough](atuin/debugging-pty-proxy.md)) | |
 | atuin output search | `atuin output search <query>` | query (default `capture`) |
 | atuin history start | `atuin history start --hook -- <command>`, as the preexec hook does ([walkthrough](atuin/debugging-bash-hooks.md#tracing-history-start)) | command (default `echo debug-hooks-test`) |
 | atuin history end | `atuin history end --hook --exit 0 -- <id>`, as the precmd hook does ([walkthrough](atuin/debugging-bash-hooks.md#tracing-history-end)) | the ID printed by history start |
 | atuin bash hooks | [scripts/debug-atuin-hooks.sh](../scripts/debug-atuin-hooks.sh), which calls the bash hooks around one command | |
 
-The "Asks for" prompts come from the `inputs` section at the bottom of `launch.json`.
+### Prompts
+
+The prompts in the "Asks for" column come from the `inputs` section at the bottom of [launch.json](../.vscode/launch.json). An argument such as `${input:atuinCommand}` names an input there; a `promptString` input opens a text box on F5, with its `description` as the prompt and its `default` filled in. The answer replaces the `${input:…}` argument.
+
+| Input | Used by | Default |
+| --- | --- | --- |
+| `atuinCommand` | history start | `echo debug-hooks-test`, the same as `debug-atuin-hooks.sh`, so rows from both look alike |
+| `atuinHistoryId` | history end | none: paste the ID `history start` printed |
+| `atuinQuery` | output search | `capture` |
 
 ## Typical sessions
 
-* **Command output capture:** start "atuin daemon", then "atuin pty-proxy", and run commands in its terminal. See [atuin/how-it-works.md](atuin/how-it-works.md) for what happens.
+* **Command output capture:** start "atuin daemon", then "atuin pty-proxy", and run commands in its terminal. See [atuin/debugging-pty-proxy.md](atuin/debugging-pty-proxy.md) for where to break.
 * **One command, step by step:** "atuin bash hooks", then "atuin history start" and "atuin history end". See [atuin/debugging-bash-hooks.md](atuin/debugging-bash-hooks.md) for breakpoints and what to look for.
 * **Watcher to server:** "aw-server (--testing)", then "aw-watcher-terminal (--testing)".

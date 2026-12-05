@@ -37,7 +37,7 @@ For the collection phase, [ActivityWatch](https://activitywatch.net/) looks like
 
 ## Atuin
 
-[Atuin](https://github.com/atuinsh/atuin) is being evaluated as a source of terminal events. [docs/atuin](docs/atuin/README.md) has the findings so far, starting with a summary.
+[Atuin](https://github.com/atuinsh/atuin) is being evaluated as a source of terminal events and [docs/atuin](docs/atuin/README.md) has the findings so far, starting with a summary.
 
 To try it without changing your own shell setup:
 
@@ -55,6 +55,7 @@ Atuin evaluation ([overview](docs/atuin/README.md)):
 * [reading-data.md](docs/atuin/reading-data.md): commands to read history, captured output and logs.
 * [how-it-works.md](docs/atuin/how-it-works.md): how a command is logged and its output captured, with links into the source.
 * [debugging-bash-hooks.md](docs/atuin/debugging-bash-hooks.md): stepping through Atuin's bash hooks in VS Code.
+* [debugging-pty-proxy.md](docs/atuin/debugging-pty-proxy.md): stepping through pty-proxy and output capture in VS Code.
 
 General:
 

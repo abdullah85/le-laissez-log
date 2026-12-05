@@ -49,11 +49,11 @@ Both shells load [scripts/atuin-trial.bashrc](../../scripts/atuin-trial.bashrc),
 
 ## What output capture needs
 
-All three pieces must be running:
+All three [parts](README.md#the-parts) must be running:
 
-1. **The daemon**, which stores the output. It must be up before pty-proxy starts.
-2. **pty-proxy**, which runs the shell inside a virtual terminal and reads what it prints.
-3. **Atuin's hooks** in the shell that pty-proxy starts. A plain `atuin pty-proxy` starts bash with only `~/.bashrc`, so nothing is captured (`echo $ATUIN_SESSION` is empty there). The Makefile hands pty-proxy the rcfile above.
+1. **The daemon**, started before pty-proxy.
+2. **pty-proxy**, around the shell.
+3. **The hooks**, in the shell that pty-proxy starts. A plain `atuin pty-proxy` starts bash with only `~/.bashrc`, so nothing is captured (`echo $ATUIN_SESSION` is empty there). The Makefile hands pty-proxy the rcfile above.
 
 Settings are passed as environment variables, `ATUIN_<SECTION>__<KEY>`. For example, `ATUIN_OUTPUT__ENABLED=true` is `[output] enabled = true` in the config file. The Makefile sets them, and the shell inherits them. Outside the Makefile, `atuin config enable output-capture` turns on `[daemon]`, `[pty_proxy]` and `[output]` in the config file instead.
 
