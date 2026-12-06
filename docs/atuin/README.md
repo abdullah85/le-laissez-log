@@ -68,7 +68,8 @@ Everything is tied together by the history `id`, which starts in `history start`
 
 | Page | What it covers |
 | --- | --- |
-| [debugging-bash-hooks.md](debugging-bash-hooks.md) | The hooks, `atuin history start` and `end` |
+| [debugging-bash-hooks.md](debugging-bash-hooks.md) | The hooks, and `atuin history end` |
+| [debugging-history-start.md](debugging-history-start.md) | `atuin history start`, where each history ID is made |
 | [debugging-pty-proxy.md](debugging-pty-proxy.md) | pty-proxy and output capture |
 | [Launch-configs.md](../Launch-configs.md) | All the launch configs |
 
