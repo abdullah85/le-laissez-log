@@ -67,37 +67,11 @@ Until `history end` runs, the row has `duration` and `exit` set to -1.
 
 ### Tracing `history start`
 
-What one run of "atuin history start" goes through, top to bottom. Break on the first line, then F11 down the chain, or break on whichever steps you care about.
-
-| # | Where | What happens |
-| --- | --- | --- |
-| 1 | [main.rs:54](../../vendor/atuin/crates/atuin/src/main.rs#L54) | clap parses `history start --hook -- echo debug-hooks-test` |
-| 2 | [client.rs:462](../../vendor/atuin/crates/atuin/src/command/client.rs#L462) | `--hook` picks `Quiet::Drop`: warnings are thrown away, and no log is set up |
-| 3 | [client.rs:290](../../vendor/atuin/crates/atuin/src/command/client.rs#L290) | `Settings::new` reads `ATUIN_HOME` and the `ATUIN_*` variables from the launch config |
-| 4 | [client.rs:328](../../vendor/atuin/crates/atuin/src/command/client.rs#L328) | `history` is sent straight on, without opening any database (it runs before every command) |
-| 5 | [history.rs:1113](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L1113) | the words after `--` are joined back into one string |
-| 6 | [history.rs:535](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L535) | `make_starting_history` builds the `History` row: new `id`, timestamp, `cwd` from `$PWD` ([392](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L392)), `shell` from `ATUIN_SHELL` |
-| 7 | [history.rs:422](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L422) | `should_save` drops a command that is empty, starts with a space, or matches `history_filter`, `cwd_filter` or the secrets filter. Then nothing is saved or printed |
-| 8 | [history.rs:543](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L543) | `daemon.enabled` is true, so the daemon is tried first |
-| 9 | [daemon.rs:156](../../vendor/atuin/crates/atuin/src/command/client/daemon.rs#L156) | connects and sends the row, giving up after 2 seconds ([154](../../vendor/atuin/crates/atuin/src/command/client/daemon.rs#L154)) |
-| 10 | [service/mod.rs:102](../../vendor/atuin/crates/atuin-daemon/src/service/mod.rs#L102) | finds the running daemon. With none, and `daemon.autostart` off (the default), it fails here ([120](../../vendor/atuin/crates/atuin-daemon/src/service/mod.rs#L120)) |
-| 11 | [grpc/history/mod.rs:58](../../vendor/atuin/crates/atuin-daemon/src/grpc/history/mod.rs#L58) | *daemon process:* receives the row and passes it to `start_cmd` ([history_journal.rs:346](../../vendor/atuin/crates/atuin-daemon/src/history_journal.rs#L346)), which keeps it in memory until `history end` |
-| 12 | [history.rs:546](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L546) | *no daemon:* the error is turned into a warning, which step 2 throws away |
-| 13 | [history.rs:553](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L553) | *no daemon:* `handle_start` writes the row to `.atuin-output/data/history.db` |
-| 14 | [history.rs:1125](../../vendor/atuin/crates/atuin/src/command/client/history.rs#L1125) | prints the ID, which bash puts in `ATUIN_HISTORY_ID` |
-
-Watch these to tell which way it went: `settings.daemon.enabled` and `settings.daemon.autostart` (step 3 on), `h.command`, `h.cwd` and `h.id` (from step 6), and `e` at step 12, which says why the daemon was skipped.
-
-Gotchas:
-
-* **The fallback is silent.** With `--hook`, nothing tells you the daemon was skipped. Break on step 12, or remove `"--hook"` from the config's `args` to get the warning on stderr.
-* **Pausing in the daemon for more than 2 seconds** makes the client give up and save the row to SQLite too (step 13). When the daemon is resumed, it also keeps the row, so the same ID ends up in both places. `history end` then finishes only the daemon's copy, and the SQLite row keeps -1. Step through the daemon quickly, or break only in the client.
-* **`cwd` comes from `$PWD`**, which the debugger passes on from VS Code. It may not be the launch config's `cwd`.
-* **No ID printed** means step 7 dropped the command. Check `h.command` against your filters.
+See [debugging-history-start.md](debugging-history-start.md): what the config imitates, the row it builds, and every step on both the daemon and fallback paths.
 
 ### Tracing `history end`
 
-What one run of "atuin history end" goes through. Steps 1 to 4 are the same as for `history start` (the same `--hook` quiet mode, settings, and no database opened yet), so this starts after them.
+What one run of "atuin history end" goes through. Its first steps are [phase 1 of `history start`](debugging-history-start.md#1-from-main-to-the-history-code) (the same `--hook` quiet mode, settings, and no database opened yet), so this table starts after them.
 
 | # | Where | What happens |
 | --- | --- | --- |

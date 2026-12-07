@@ -65,7 +65,7 @@ Watch these:
 
 * **Every drop is silent.** pty-proxy only logs drops at debug level, and the daemon doesn't treat a filtered command as an error. When output goes missing, break on steps 5 to 10 in turn to find where it stops.
 * **No daemon at startup means no capture** for the whole session (startup step 5). Start the daemon, then restart pty-proxy.
-* **Pausing in the daemon** for more than 2 seconds while bash runs `history start` makes it save the row twice. See the gotchas in [debugging-bash-hooks.md](debugging-bash-hooks.md#tracing-history-start).
+* **Pausing in the daemon** for more than 2 seconds while bash runs `history start` makes it save the row twice. See the gotchas in [debugging-history-start.md](debugging-history-start.md#gotchas).
 * **To see the markers**, add `"--debug-markers"` to `args`. The markers are then labelled in the terminal.
 * **Ending the session**: type `exit` in the debug terminal, and pty-proxy exits with bash's exit code. If you stop the debugger instead, the terminal may stay in raw mode: close it, or run `reset`.
 * **Breakpoints in the hooks don't work here**, since bash runs the release build without a debugger. Use the configs in [debugging-bash-hooks.md](debugging-bash-hooks.md) for that.
