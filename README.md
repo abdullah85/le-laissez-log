@@ -55,6 +55,7 @@ Atuin evaluation ([overview](docs/atuin/README.md)):
 * [reading-data.md](docs/atuin/reading-data.md): commands to read history, captured output and logs.
 * [how-it-works.md](docs/atuin/how-it-works.md): how a command is logged and its output captured, with links into the source.
 * [debugging-bash-hooks.md](docs/atuin/debugging-bash-hooks.md): stepping through Atuin's bash hooks in VS Code.
+* [debugging-history-start.md](docs/atuin/debugging-history-start.md): stepping through `atuin history start`, where each history ID is made.
 * [debugging-pty-proxy.md](docs/atuin/debugging-pty-proxy.md): stepping through pty-proxy and output capture in VS Code.
 
 General:
