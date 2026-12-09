@@ -2,6 +2,8 @@
 
 How to step through `atuin history start` in VS Code with the **"atuin history start (debug build, .atuin-output)"** launch config.
 
+> Source links open the `vendor/atuin` submodule, so they work in VS Code only. On GitHub, browse the same code at the pinned commit [`ad5bf5c`](https://github.com/atuinsh/atuin/tree/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e). See [Source links](README.md#source-links).
+
 `history start` is where a command's history ID is created. Bash runs it just before every command. It builds a row for the command, hands it to the daemon (or else saves it to SQLite), and prints the ID. Everything that comes later uses that ID: `history end`, the output markers, the output store. See [how-it-works.md](how-it-works.md) for the full flow.
 
 ## What the config imitates

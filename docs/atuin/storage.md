@@ -2,6 +2,8 @@
 
 Everything lives in `$ATUIN_HOME/data/` (`.atuin-trial/data/` or `.atuin-output/data/`, see [setup.md](setup.md)). The stores are linked by the history entry's `id`, a [UUIDv7](../Bash-learnings.md#atuins-history-ids-are-uuidv7).
 
+> Source links open the `vendor/atuin` submodule, so they work in VS Code only. On GitHub, browse the same code at the pinned commit [`ad5bf5c`](https://github.com/atuinsh/atuin/tree/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e). See [Source links](README.md#source-links).
+
 | File | Holds | Readable? |
 | --- | --- | --- |
 | `history.db` | one row per command | yes, plain SQLite |

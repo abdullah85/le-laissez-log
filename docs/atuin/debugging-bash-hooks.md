@@ -2,6 +2,8 @@
 
 How to step through the bash side of Atuin, one command at a time, in VS Code. See [how-it-works.md](how-it-works.md) for the rest of the flow (pty-proxy and the daemon).
 
+> Source links open the `vendor/atuin` submodule, so they work in VS Code only. On GitHub, browse the same code at the pinned commit [`ad5bf5c`](https://github.com/atuinsh/atuin/tree/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e). See [Source links](README.md#source-links).
+
 ## What runs
 
 `eval "$(atuin init bash)"` loads [atuin.bash](../../vendor/atuin/crates/atuin/src/shell/atuin.bash). Around every command, bash calls two of its functions:
