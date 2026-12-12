@@ -53,8 +53,18 @@ On stdout: the ID, as 32 hex digits with no dashes. Nothing else is printed.
 1. **Build the debug binary:** `cd vendor/atuin && cargo build -p atuin`.
 2. **Choose a path.** The config doesn't start a daemon (`daemon.autostart` is off), so:
    * **Fallback path:** make sure no daemon is running on `.atuin-output` (`ATUIN_HOME=$PWD/.atuin-output .venv/bin/atuin daemon stop`). Everything runs in one process.
-   * **Daemon path:** start "atuin daemon (debug build, .atuin-output)" first. The row then crosses to the daemon process, and you can break on both sides. It has to be the debug daemon: a daemon only answers clients of its own build (step 14).
-3. **Set breakpoints before F5.** The whole run takes milliseconds, so without a breakpoint it finishes before you can pause.
+   * **Daemon path:** run the daemon and the client as two debug sessions, below. The row then crosses to the daemon process, and you can break on both sides. It has to be the debug daemon: the client only uses a daemon of its own build, and with autostart off it quietly falls back to SQLite otherwise (step 14).
+3. **Set breakpoints before launching.** The whole run takes milliseconds, so without a breakpoint it finishes before you can pause.
+
+### Running the daemon and the client together
+
+1. Start "atuin daemon (debug build, .atuin-output)" with F5. Leave it running: Call Stack says "Running".
+2. While a session runs, the config dropdown and F5 no longer launch anything (F5 means Continue). Press `Ctrl+Shift+P`, run **Debug: Select and Start Debugging**, and pick "atuin history start (debug build, .atuin-output)".
+3. Accept the command line it asks for. The client stops at your breakpoint.
+4. Call Stack now lists both sessions. Select the `history start` one before F10/F11: the toolbar steps whichever is selected.
+5. When the client finishes, its session ends and the daemon keeps running. Repeat from step 2 for another run.
+
+The client waits at most 2 seconds for the daemon (step 13), in real time. If the daemon is paused at a breakpoint while handling the request, the client gives up and falls back to SQLite, so step 18 doesn't return the daemon's ID. To follow the ID back to the client, leave the daemon without breakpoints.
 
 ## Step by step
 
