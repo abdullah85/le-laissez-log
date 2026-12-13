@@ -4,7 +4,7 @@ How to step through `atuin history start` in VS Code with the **"atuin history s
 
 `history start` is where a command's history ID is created. Bash runs it just before every command. It builds a row for the command, hands it to the daemon (or else saves it to SQLite), and prints the ID. Everything that comes later uses that ID: `history end`, the output markers, the output store. See [how-it-works.md](how-it-works.md) for the full flow.
 
-Each source link goes to GitHub at commit `ad5bf5c`, which `vendor/atuin` is pinned to. The ↪ next to it opens the same line in the local copy: Ctrl+click it in VS Code.
+Each source link goes to GitHub at commit `ad5bf5c`, which `vendor/atuin` is pinned to. The ↪ next to it opens the same line in the local copy: Ctrl+click it in VS Code. Clicking ↪ in the Markdown Preview also works, but each file replaces the last one in a single preview tab; set `"workbench.editor.enablePreview": false` in your VS Code settings to give each file its own tab.
 
 ## What the config imitates
 
