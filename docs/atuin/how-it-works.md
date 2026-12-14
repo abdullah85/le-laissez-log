@@ -2,6 +2,8 @@
 
 One command goes down two paths that share its history `id`: the command line is logged to `history.db`, and its output is captured to the output store. [README.md](README.md#the-parts) introduces the parts involved, and its [glossary](README.md#glossary) explains the terms.
 
+> Source links open the `vendor/atuin` submodule, so they work in VS Code only. On GitHub, browse the same code at the pinned commit [`ad5bf5c`](https://github.com/atuinsh/atuin/tree/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e). See [Source links](README.md#source-links).
+
 ```text
 bash preexec ─ atuin history start ──gRPC StartHistory──▶ daemon: keep in memory
 bash prints OSC C;<id> ─▶ pty-proxy starts capturing

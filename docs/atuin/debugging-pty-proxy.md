@@ -2,6 +2,8 @@
 
 How to step through `atuin pty-proxy` in VS Code with the **"atuin pty-proxy (debug build, .atuin-output)"** launch config. pty-proxy sits between the terminal and bash: it passes every byte through unchanged, and on the side it renders the output in a vt100 screen so it can cut out each command's output and send it to the daemon. See [how-it-works.md](how-it-works.md) for the overview.
 
+> Source links open the `vendor/atuin` submodule, so they work in VS Code only. On GitHub, browse the same code at the pinned commit [`ad5bf5c`](https://github.com/atuinsh/atuin/tree/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e). See [Source links](README.md#source-links).
+
 The config runs the debug build as `atuin pty-proxy --shell /bin/bash --shell --rcfile --shell scripts/atuin-trial.bashrc`. Each `--shell` adds one word to the shell's command line, so bash starts with `--rcfile scripts/atuin-trial.bashrc`.
 
 ## Before you launch
