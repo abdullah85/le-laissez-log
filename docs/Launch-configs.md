@@ -45,4 +45,5 @@ The prompts in the "Asks for" column come from the `inputs` section at the botto
 
 * **Command output capture:** start "atuin daemon", then "atuin pty-proxy", and run commands in its terminal. See [atuin/debugging-pty-proxy.md](atuin/debugging-pty-proxy.md) for where to break.
 * **One command, step by step:** "atuin bash hooks", then "atuin history start" and "atuin history end". See [atuin/debugging-bash-hooks.md](atuin/debugging-bash-hooks.md) for breakpoints and what to look for.
+* **Client and daemon together:** "atuin daemon", then "atuin history start" from **Debug: Select and Start Debugging**. See the [annotated screenshots](atuin/debugging-history-start.md#what-it-looks-like).
 * **Watcher to server:** "aw-server (--testing)", then "aw-watcher-terminal (--testing)".

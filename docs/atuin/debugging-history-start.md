@@ -70,6 +70,44 @@ On stdout: the ID, as 32 hex digits with no dashes. Nothing else is printed.
 
 The client waits at most 2 seconds for the daemon (step 13), in real time. If the daemon is paused at a breakpoint while handling the request, the client gives up and falls back to SQLite, so step 18 doesn't return the daemon's ID. To follow the ID back to the client, leave the daemon without breakpoints.
 
+### What it looks like
+
+Two debug sessions, two processes, one VS Code window:
+
+```text
+ session "atuin history start"           session "atuin daemon"
+ client: one run, then exits             daemon: keeps running
+               │                                   │
+               └──── gRPC, over a local socket ────┘
+                 command, cwd, session, … ─▶
+                                  ◀─ history ID
+```
+
+Here the client is paused at a breakpoint while the daemon runs. Blue marks the daemon, orange the client, and purple what both share.
+
+![VS Code with the daemon session running and the history start session paused at a breakpoint, with six numbered areas](images/client-and-daemon-sessions.png)
+
+| # | Component | What it shows |
+| --- | --- | --- |
+| 1 | Daemon session | "Running": it is waiting for a client, and has no stack to show until it pauses |
+| 2 | Client session | "Paused On Breakpoint", with its stack. Click a frame to see its code and variables |
+| 3 | Debug toolbar | Continue, step, restart and stop, for the session named in the dropdown only |
+| 4 | Paused line | The client stopped at `history.rs:50`. See the note on this line below |
+| 5 | Variables | The locals of the frame selected in Call Stack |
+| 6 | Terminals | One per session: the daemon's logs in one, the client's printed ID (step 23) in the other |
+
+**Switching sessions.** Click a session in Call Stack, or pick it from the toolbar dropdown, which lists the running sessions:
+
+![Toolbar dropdown listing the daemon and history start sessions](images/session-dropdown.png)
+
+With the daemon selected (1), the toolbar acts on the daemon (2): it offers Pause, and the step buttons are greyed out. Variables is empty and Watch says "not available" (3), because the daemon is running. The client stays paused; select it again to go on stepping.
+
+<img src="images/daemon-session-selected.png" width="600" alt="Run and Debug panel with the daemon session selected: Pause in the toolbar, empty Variables, Watch not available">
+
+**Breakpoints are shared by both sessions.** `history.rs:50` is in the definition of the `history start` arguments. clap builds the definitions of all subcommands whenever `atuin` starts, before it parses anything (during step 1), so this breakpoint also stops the daemon as it starts. Press F5 to continue it, or set the breakpoint once the daemon is running. To stop in code that only `history start` runs, break on step 7 or later.
+
+**Errors in Watch are harmless.** Watch expressions are shared by every debug session too. The bash ones above (`BASH_SOURCE`, `ATUIN_HISTORY_ID` and so on) are left over from [debugging the bash hooks](debugging-bash-hooks.md) and mean nothing in Rust. `settings` fails because the selected frame has no such variable.
+
 ## Step by step
 
 Break on step 1, or on the first step of whichever phase you care about, then F10 (over) and F11 (into) down the chain. The steps are grouped into five phases.
