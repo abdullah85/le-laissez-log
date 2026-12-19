@@ -73,7 +73,7 @@ Everything is tied together by the history `id`, which starts in `history start`
 | [debugging-pty-proxy.md](debugging-pty-proxy.md) | pty-proxy and output capture |
 | [Launch-configs.md](../Launch-configs.md) | All the launch configs |
 
-Related: [Bash-learnings.md](../Bash-learnings.md) explains the bash idioms in the hooks.
+Related: [Bash-learnings.md](../Bash-learnings.md) explains the bash idioms in the hooks. [Rust-crash-course.md](../Rust-crash-course.md) explains enough Rust to read the source.
 
 ## Source links
 
