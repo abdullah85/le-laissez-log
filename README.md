@@ -58,6 +58,10 @@ Atuin evaluation ([overview](docs/atuin/README.md)):
 * [debugging-history-start.md](docs/atuin/debugging-history-start.md): stepping through `atuin history start`, where each history ID is made.
 * [debugging-pty-proxy.md](docs/atuin/debugging-pty-proxy.md): stepping through pty-proxy and output capture in VS Code.
 
+Background:
+
+* [Rust-crash-course.md](docs/Rust-crash-course.md): enough Rust to read Atuin's source, following `atuin history start` from `main` to the daemon.
+
 General:
 
 * [Launch-configs.md](docs/Launch-configs.md): the VS Code launch configurations for debugging ActivityWatch and Atuin.
