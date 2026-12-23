@@ -1,6 +1,6 @@
 # Rust crash course, for reading Atuin
 
-Enough Rust to follow Atuin's source. It doesn't teach you to write Rust. It follows one command, `atuin history start`, from `main` to the daemon, and explains each Rust feature when the code first uses it. Read [how-it-works.md](atuin/how-it-works.md) first for what that command does.
+Enough Rust to follow Atuin's source. It doesn't teach you to write Rust. It follows one command, `atuin history start`, from `main` to the daemon, and explains each Rust feature when the code first uses it. Read [how-it-works.md](atuin/how-it-works.md) first for what that command does. New to Rust? Work through [Rust-from-scratch.md](Rust-from-scratch.md) first.
 
 Each source link goes to GitHub at commit `ad5bf5c`, which `vendor/atuin` is pinned to. The ↪ next to it opens the same line in the local copy: Ctrl+click it in VS Code.
 
@@ -30,7 +30,7 @@ Inside a crate, code is split into **modules**. `mod command;` in [main.rs:14](h
 | `use atuin_client::history::History;` | bring `History` from the `atuin-client` crate into scope (dashes become underscores) |
 | `use crate::error::CliError;` | from this crate's own `error` module |
 | `super::` | the parent module |
-| `pub` | visible to other crates |
+| `pub` | visible outside its module; other crates see it only if every module on the path is `pub` too |
 | `pub(crate)`, `pub(super)` | visible only in this crate, or the parent module |
 
 **Features** turn code on or off at compile time. `#[cfg(feature = "daemon")]` before an item keeps that item only when the `daemon` feature is on. The defaults are in `[features]` in `crates/atuin/Cargo.toml`, and include `client`, `daemon` and `pty-proxy`. When you see two versions of the same function, one with `#[cfg(not(feature = "…"))]`, only one is compiled.
@@ -44,6 +44,8 @@ fn main() -> Result<(), CliError> {
 ```
 
 [main.rs:54](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/main.rs#L54) [↪](../vendor/atuin/crates/atuin/src/main.rs#L54)
+
+`couture_parse()` is `clap`'s `Atuin::parse()` by another name: a method of the `CoutureParser` trait from the `clap-couture` crate, imported at [main.rs:7](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/main.rs#L7) [↪](../vendor/atuin/crates/atuin/src/main.rs#L7). It parses the command line into an `Atuin` struct.
 
 Rust has no exceptions. A function that can fail returns `Result<T, E>`: either `Ok(value)` or `Err(error)`. `()` is the empty type, so `Result<(), CliError>` is "nothing on success, a `CliError` on failure".
 
@@ -151,7 +153,7 @@ handle_start(&db, &h).await;
 
 `Arc<T>` (section 10) is how several owners share one value.
 
-## 6. `Option`, and the shortcuts around it
+## 6. `Option`, `Result` and the shortcuts around them
 
 There is no null. A value that may be missing is `Option<T>`: `Some(value)` or `None`. Atuin uses a few shortcuts constantly:
 
@@ -190,7 +192,7 @@ It then implements traits so the rest of Atuin can use it:
 
 | Trait | Gives | Where |
 | --- | --- | --- |
-| `Display` (derived) | `format!("{id}")`, as 32 hex digits: what `history start` prints | [history.rs:217](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin-client/src/history.rs#L217) [↪](../vendor/atuin/crates/atuin-client/src/history.rs#L217) |
+| `Display` (derived by the `derive_more` crate; std can't derive it) | `format!("{id}")`, as 32 hex digits: what `history start` prints | [history.rs:217](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin-client/src/history.rs#L217) [↪](../vendor/atuin/crates/atuin-client/src/history.rs#L217) |
 | `FromStr` | `"0195…".parse::<HistoryId>()`, used for `atuin history end <id>` | [history.rs:220](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin-client/src/history.rs#L220) [↪](../vendor/atuin/crates/atuin-client/src/history.rs#L220) |
 | `Serialize`, `Deserialize` | conversion to and from JSON, MessagePack and others, through `serde` | [history.rs:228](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin-client/src/history.rs#L228) [↪](../vendor/atuin/crates/atuin-client/src/history.rs#L228) |
 | `sqlx::Encode`, `Decode` | storing it in a SQLite column | [history.rs:257](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin-client/src/history.rs#L257) [↪](../vendor/atuin/crates/atuin-client/src/history.rs#L257) |
@@ -236,6 +238,7 @@ Talking to the daemon or SQLite means waiting. Atuin does this with **async** co
 * Something has to drive the futures: the **tokio runtime**. The client builds one and hands it the command's future ([client.rs:254](https://github.com/atuinsh/atuin/blob/ad5bf5c35b7788c05b8d936f5da59c9ab1ac320e/crates/atuin/src/command/client.rs#L254) [↪](../vendor/atuin/crates/atuin/src/command/client.rs#L254)):
 
 ```rust
+// simplified: `atuin ai` gets new_multi_thread(), every other command this
 let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
 let res = runtime.block_on(future);
 ```
@@ -256,7 +259,7 @@ pty-proxy's output task is a good one to read: it loops forever, and `select!` w
 
 ## 10. Shared state in the daemon
 
-The daemon handles many requests at once, on several tasks, and they all use the same `HistoryJournal`. Sharing needs two things:
+The daemon handles many requests at once, on several tasks, and they all use the same `HistoryJournal`. Sharing it needs shared ownership plus a safe way to change it:
 
 | Type | Solves |
 | --- | --- |
@@ -303,7 +306,8 @@ A name ending in `!` is a **macro**: code that generates code. F12 works on them
 | Attribute | Does |
 | --- | --- |
 | `#[derive(…)]` | generate trait impls |
-| `#[cfg(…)]`, `#[cfg_attr(…)]` | compile only if: a feature, the OS, or `test` |
+| `#[cfg(…)]` | compile only if: a feature, the OS, or `test` |
+| `#[cfg_attr(cond, attr)]` | apply `attr` only if `cond` holds |
 | `#[instrument]` | log entry and exit of the function, through `tracing`; skip it |
 | `#[must_use]` | warn if the caller ignores the result |
 | `#[allow(…)]`, `#![warn(…)]` | lint settings; skip them |
@@ -329,6 +333,8 @@ Run one test, by crate and name:
 cd vendor/atuin && cargo test -p atuin-client should_save_respects_privacy
 ```
 
+The first run compiles every dependency and takes a few minutes; later runs take seconds.
+
 Tests are also a good way into a function: set a breakpoint in one, and debug it from the **Debug** link rust-analyzer shows above each `#[test]`.
 
 ## 14. Lifetimes, briefly
@@ -337,6 +343,7 @@ Tests are also a good way into a function: set a breakpoint in one, and debug it
 
 ## Further reading
 
+* [Rust-from-scratch.md](Rust-from-scratch.md): runnable lessons covering the language from the start.
 * [The Rust Book](https://doc.rust-lang.org/book/), chapters 4 (ownership), 6 (enums), 9 (errors) and 10 (traits).
 * [Rust by Example](https://doc.rust-lang.org/rust-by-example/), for short runnable snippets.
 * [Async Book](https://rust-lang.github.io/async-book/) and the [tokio tutorial](https://tokio.rs/tokio/tutorial), for section 9.

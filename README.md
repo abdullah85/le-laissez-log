@@ -60,6 +60,7 @@ Atuin evaluation ([overview](docs/atuin/README.md)):
 
 Background:
 
+* [Rust-from-scratch.md](docs/Rust-from-scratch.md): a hands-on tour of Rust from the start, one small program per concept.
 * [Rust-crash-course.md](docs/Rust-crash-course.md): enough Rust to read Atuin's source, following `atuin history start` from `main` to the daemon.
 
 General:
