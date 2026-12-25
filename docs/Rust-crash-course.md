@@ -11,6 +11,50 @@ Each source link goes to GitHub at commit `ad5bf5c`, which `vendor/atuin` is pin
 * **Ignore the attributes on a first read.** Lines starting `#[` mostly add logging, lints or generated code. The ones that change behaviour are covered below.
 * **Read signatures first.** A function's arguments and return type tell you more than its body: `&Settings` means it only reads settings, `Result<Option<HistoryId>>` means it can fail, and can also succeed with nothing.
 
+## 0. Cargo
+
+`cargo` is Rust's build tool and package manager in one. It reads a project's `Cargo.toml`, downloads its dependencies, calls the compiler (`rustc`) and runs the result. You rarely call `rustc` yourself.
+
+The files cargo works with, as they appear in `vendor/atuin`:
+
+| File | Holds |
+| --- | --- |
+| `Cargo.toml` | the **manifest**: the package's name and edition, its `[dependencies]` and `[features]`. At the root of a workspace it lists the member crates and the versions they share |
+| `Cargo.lock` | the exact version of every dependency, written by cargo. Commit it for programs, so every build uses the same versions; `--locked` makes cargo fail instead of changing it |
+| `target/` | everything cargo builds: `target/debug/atuin` from `cargo build`, `target/release/atuin` from `cargo build --release`. Never committed, safe to delete |
+| `rust-toolchain.toml` | the Rust version to build with. rustup reads it and installs that version on first use, so `vendor/atuin` builds with its pinned toolchain whatever your default is |
+| `~/.cargo/registry` | downloaded crates from [crates.io](https://crates.io), shared by all projects. F12 into a dependency opens its source here |
+
+The root `Cargo.toml` of Atuin is a **workspace** manifest: it has `[workspace]` instead of `[package]`, and builds nothing itself. It names the members (`members = ["crates/*"]`) and pins shared versions in `[workspace.dependencies]`. A member crate opts in with `workspace = true`:
+
+```toml
+# vendor/atuin/Cargo.toml
+[workspace.dependencies]
+atuin-daemon = { path = "crates/atuin-daemon", version = "18.24.5", default-features = false }
+
+# vendor/atuin/crates/atuin/Cargo.toml
+[dependencies]
+atuin-daemon = { workspace = true, optional = true }
+```
+
+`path = …` means the dependency is another crate in this repository, not one from crates.io. `optional = true` means it's only compiled when a feature asks for it (section 1).
+
+The commands this repository uses, all run from `vendor/atuin`:
+
+| Command | Does |
+| --- | --- |
+| `cargo build -p atuin` | build the debug binary `target/debug/atuin`, which the VS Code launch configs run. `-p` (package) picks one crate of the workspace |
+| `cargo run -p atuin -- history list` | build, then run with the arguments after `--` |
+| `cargo check` | type-check without producing a binary; the quickest way to see compile errors |
+| `cargo test -p atuin-client` | build and run that crate's tests (section 13) |
+| `cargo doc --open -p atuin-client` | build HTML docs for a crate and its dependencies |
+| `cargo install --path crates/atuin --locked --root <dir>` | build in release mode and copy the binary to `<dir>/bin`. `make atuin` runs this with `.venv` as `<dir>` |
+| `cargo tree -p atuin -e features` | show which crates, and which of their features, end up in the build |
+
+The first build compiles every dependency and takes a few minutes. After that cargo only rebuilds what changed. Debug and release builds are kept apart in `target/`, so switching between them doesn't throw either away.
+
+To try cargo on a project of your own, use the playground from [Rust-from-scratch.md](Rust-from-scratch.md#0-setup).
+
 ## 1. Crates, modules and `use`
 
 A **crate** is one library or program. Atuin is a **workspace** of crates, all in `crates/` and listed in the root `Cargo.toml` (`members = ["crates/*"]`). The ones on the capture path:

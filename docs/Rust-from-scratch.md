@@ -4,14 +4,16 @@ A short, hands-on tour of Rust: each section is one small program to run and cha
 
 ## 0. Setup
 
-Install Rust with [rustup](https://rustup.rs) if `cargo --version` fails. Then make a playground:
+Install Rust with [rustup](https://rustup.rs) if `cargo --version` fails. Then make the playground in `playground/`, at the root of this repository:
 
 ```bash
-cargo new playground && cd playground
+cargo new playground && cd playground   # run from the repository root
 cargo run          # builds and runs src/main.rs: prints "Hello, world!"
 ```
 
-For each section, replace `src/main.rs` with the example and `cargo run` it. Open the folder in VS Code with the rust-analyzer extension, so you can hover to see types.
+`playground/` is in `.gitignore`, so your experiments stay out of the repository's history. Inside an existing git repository, `cargo new` doesn't start a repository of its own.
+
+For each section, replace `src/main.rs` with the example and `cargo run` it. Keep this repository open in VS Code with the rust-analyzer extension: `.vscode/settings.json` lists `playground/Cargo.toml` in `rust-analyzer.linkedProjects`, so you can hover to see types in the playground as well as in Atuin. Until you've run `cargo new`, rust-analyzer reports that it can't load `playground/Cargo.toml`; that warning is expected and goes away once the playground exists. [Rust-crash-course.md](Rust-crash-course.md#0-cargo) explains what `cargo` does and the files it creates.
 
 When the compiler rejects something, read the whole message: it usually says what to change. `rustc --explain E0382` explains any error code at length.
 
