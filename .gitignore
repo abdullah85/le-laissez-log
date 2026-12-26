@@ -224,6 +224,9 @@ __marimo__/
 # Terminal session recordings from `script` (default output file)
 /typescript
 
+# Rust playground from docs/Rust-from-scratch.md
+/playground/
+
 # Atuin trial data (scripts/atuin-trial.sh)
 .atuin-trial/
 .atuin-output/
