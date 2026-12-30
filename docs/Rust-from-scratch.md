@@ -14,7 +14,7 @@ cargo run                          # runs src/main.rs
 
 `src/main.rs` is your scratch file: write your own code there, or copy an example in and change it. The examples stay as they are, so you can always go back to them.
 
-In VS Code, open this repo with the rust-analyzer extension. Click **Run** or **Debug** above `fn main()` to start a program, and hover over a name to see its type.
+In VS Code, open this repo with the rust-analyzer extension. Click **Run** or **Debug** above `fn main()` to start a program, and hover over a name to see its type. **Debug** also needs CodeLLDB; [Rust-debugging.md](Rust-debugging.md) explains how it works and steps through an example.
 
 When the compiler rejects something, read the whole message: it usually says what to change. `rustc --explain E0382` explains any error code at length.
 
