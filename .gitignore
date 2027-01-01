@@ -224,8 +224,14 @@ __marimo__/
 # Terminal session recordings from `script` (default output file)
 /typescript
 
-# Rust playground from docs/Rust-from-scratch.md
-/playground/
+# Rust playground from docs/Rust-from-scratch.md: track only Rust source and the
+# Cargo files, not compiled programs
+/playground/**
+!/playground/**/
+!/playground/**/*.rs
+!/playground/**/Cargo.toml
+!/playground/**/Cargo.lock
+/playground/target/
 
 # Atuin trial data (scripts/atuin-trial.sh)
 .atuin-trial/
