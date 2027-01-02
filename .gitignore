@@ -233,6 +233,6 @@ __marimo__/
 !/playground/**/Cargo.lock
 /playground/target/
 
-# Atuin trial data (scripts/atuin-trial.sh)
+# Atuin trial data (`make atuin-trial` and `make atuin-output`)
 .atuin-trial/
 .atuin-output/
